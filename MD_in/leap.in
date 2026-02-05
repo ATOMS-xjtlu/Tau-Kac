@@ -1,0 +1,15 @@
+source leaprc.protein.ff14SB #蛋白质力场
+source leaprc.water.tip3p #水和离子力场
+loadamberparams frcmod.ionsff99_tip3p #离子力场，实际上可以不调用该力场，仅做保险使用
+
+complex-amber = loadpdb complex.pdb
+
+solvateBox complex-amber TIP3PBOX 10 #加盒子、加水
+addions complex-amber Na+ 0 #加抗衡离子
+addions complex-amber Cl- 0 #加抗衡离子，一般只需要其中某一个，都写上仅为保险使用
+
+saveAmberParm complex-amber complex-amber.top complex-amber.crd #保存完整的体系top和crd文件
+savepdb complex-amber complex-amber.pdb #保存体系结构
+
+
+quit

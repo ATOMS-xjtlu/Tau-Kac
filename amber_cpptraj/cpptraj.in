@@ -1,0 +1,30 @@
+parm ./md-initial.pdb
+trajin md-last200.xtc
+#reference complex-amber.pdb
+#fiximagedbonds
+#fixatomorder
+#bondsearch 0.3
+#autoimage
+#rms first @CA
+#center :69,263@CA mass origin
+#image origin center
+#strip :WAT|(:Na+|:Cl-)
+#trajout md-nW3.dcd
+#trajout md-last200.xtc
+#trajout md-initial.pdb onlyframes 1-1
+#trajout md-last.pdb onlyframes 25000-25000
+#rms rms-pro @CA out rmsd-pro.dat
+#secstruct  out ss.dat sumout ss_summary.dat
+#atomicfluct out rmsf.dat @CA byres
+#surf :1-80 out surf.dat
+#hbond HB angle 150 dist 3.5 donormask :1-999 acceptormask :1-999 out hb_list.dat 
+#radgyr :1-80&!(@H) out ROG.dat mass nomax
+#distance 40-43 :40 :43  out dist-40-43.dat
+#distance 9-16 :9 :16  out dist-9-16.dat
+#distance 6-36 :6 :36  out dist-6-36.dat
+#distance 6-21 :6 :21 out dist-6-21.dat
+#distance 6-52 :6 :52 out dist-6-52.dat
+nativecontacts :6 :36 mindist out dist-6-36-min.dat
+nativecontacts :9 :16 mindist out dist-9-16-min.dat
+run
+
